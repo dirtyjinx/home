@@ -151,7 +151,13 @@ function initConcerts() {
 
     const rowHeight = () => {
         const item = panel.querySelector('.concert-item');
-        return item ? item.getBoundingClientRect().height : 90;
+        if (!item) return 90;
+        const ul = item.parentElement;
+        const wasHidden = ul.classList.contains('is-hidden');
+        if (wasHidden) ul.classList.remove('is-hidden');
+        const h = item.getBoundingClientRect().height;
+        if (wasHidden) ul.classList.add('is-hidden');
+        return h;
     };
 
     // Hauteur réelle du contenu d'une liste, sans le centrage (is-empty) ni le masquage.
