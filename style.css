@@ -596,6 +596,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     color: var(--ink);
     text-shadow: 3px 3px 0 color-mix(in srgb, var(--acc) 70%, transparent);
 }
+.concert-date.is-range .day { font-size: 1.6rem; white-space: nowrap; }
 .concert-date .month {
     display: block;
     font-size: 0.8rem;
@@ -1053,6 +1054,7 @@ ul { list-style: none; margin: 0; padding: 0; }
     }
     .concert-date { grid-area: date; align-self: center; }
     .concert-date .day { font-size: 1.5rem; }
+    .concert-date.is-range .day { font-size: 1.05rem; }
     .concert-show { grid-area: show; font-size: 1.05rem; }
     .concert-location { grid-area: location; }
 

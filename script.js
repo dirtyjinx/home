@@ -92,7 +92,8 @@ function loadConcerts() {
     (c.dates || []).forEach(item => {
         const d = new Date(item.date);
         if (isNaN(d)) return;
-        (d >= today ? upcoming : past).push({ ...item, dateObj: d });
+        const end = item.endDate ? new Date(item.endDate) : d;
+        (end >= today ? upcoming : past).push({ ...item, dateObj: d, endObj: end });
     });
     upcoming.sort((a, b) => a.dateObj - b.dateObj);
     past.sort((a, b) => b.dateObj - a.dateObj);
@@ -106,6 +107,11 @@ function loadConcerts() {
     initConcerts();
 }
 
+function formatDateRange({ dateObj, endObj }, options) {
+    const parts = [dateObj, endObj].map(d => d.toLocaleDateString('fr-FR', options));
+    return [...new Set(parts)].join('–');
+}
+
 function renderConcertList(ul, items, emptyMsg) {
     ul.innerHTML = '';
     ul.classList.toggle('is-empty', !items.length);
@@ -117,12 +123,12 @@ function renderConcertList(ul, items, emptyMsg) {
         return;
     }
     items.forEach(item => {
-        const day = item.dateObj.toLocaleDateString('fr-FR', { day: '2-digit' });
-        const month = item.dateObj.toLocaleDateString('fr-FR', { month: 'short' }).replace('.', '');
+        const day = formatDateRange(item, { day: '2-digit' });
+        const month = formatDateRange(item, { month: 'short' }).replaceAll('.', '');
         const li = document.createElement('li');
         li.className = 'concert-item';
         li.innerHTML = `
-            <span class="concert-date">
+            <span class="concert-date${item.endDate ? ' is-range' : ''}">
                 <span class="day">${day}</span>
                 <span class="month">${month}</span>
             </span>

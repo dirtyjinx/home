@@ -13,9 +13,11 @@
     "text": "<strong>Dirty Jinx</strong> est un trio de <strong>Brass House</strong>, où les cuivres se mèlent à une rythmique percutante, où deux saxophones associés à une batterie et des samples délivrent une <strong>énergie brute</strong> et une <strong>couleur unique</strong>. Sur un répertoire qui mêle à la fois le registre des <strong>Moon Hooch</strong>, figure emblématique du brass house américain, et les compositions du groupe qui s'inspirent à la fois des influences de la funk, du rock et du jazz, <strong>Dirty Jinx</strong> modernise le registre brass."
   },
   "concerts": {
-    "eyebrow": "Agenda 2026",
+    "eyebrow": "Agenda 2026-2027",
     "title": "Concerts",
     "dates": [
+      { "date": "2027-02-26", "endDate": "2027-02-27", "show": "Winter Jazz Festival", "location": "Le Touquet" },
+      { "date": "2027-01-26", "endDate": "2027-01-28", "show": "Résidence d'artiste au Carré Sam", "location": "Boulogne-sur-Mer" },
       { "date": "2026-12-12", "show": "Electro Deluxe - 1ère partie", "location": "Gérard Philipe, Calais" },
       { "date": "2026-12-11", "show": "Marché de Noël", "location": "Gravelines" },
       { "date": "2026-08-21", "show": "Le Blue Bar - Nausicaa", "location": "Le Blue Bar, Boulogne-sur-Mer" },
